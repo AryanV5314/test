@@ -1,0 +1,31 @@
+name: Needs Demo
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  create-file:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create text file
+        run: echo "Hello from first job" > message.txt
+
+      - name: Upload file
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-file
+          path: message.txt
+
+  use-file:
+    needs: create-file
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download file
+        uses: actions/download-artifact@v4
+        with:
+          name: my-file
+
+      - name: Read file
+        run: cat message.txt
