@@ -1,0 +1,12 @@
+on:
+  pull_request:
+     branches:
+        - main
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: print welcome Message
+        run: echo "Validating pull request"
