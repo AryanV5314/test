@@ -1,7 +1,13 @@
+name: pull request workflow
+
 on:
   pull_request:
      branches:
         - main
+
+env:
+  App_name: "Docvault"
+  Enviroment: "Production"
 
 jobs:
   first-job:
