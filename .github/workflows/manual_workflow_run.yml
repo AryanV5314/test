@@ -16,4 +16,4 @@ jobs:
 
     steps:
       - name: display work
-        run: echo " this is for manual workflow trigger"
+        run: echo " this is for manual workflow trigger ${{inputs.version}}"
