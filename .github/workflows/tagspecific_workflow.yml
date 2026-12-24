@@ -1,0 +1,11 @@
+name: Tag specifci trigger
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  tag_job:
+    - name: Run workflow on Tag
+      run: echo " Workflow execute on Tag Specific work
