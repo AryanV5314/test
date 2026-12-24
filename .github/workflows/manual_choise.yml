@@ -1,3 +1,5 @@
+name: Choice manual workflow
+
 on:
   workflow_dispatch:
     inputs:
@@ -18,4 +20,4 @@ jobs:
 
     steps:
       - name: Print the choice
-        run: echo "The choice of user is ${{ inputs.environment }}
+        run: echo "The choice of user is ${{ inputs.environment }}"
