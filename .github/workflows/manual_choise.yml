@@ -1,0 +1,21 @@
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Deployment environment
+        required: true
+        type: choice
+        options:
+          - development
+          - staging
+          - production
+
+jobs:
+  build:
+    name: Check Choice
+    runs-on: ubuntu-latest
+
+
+    steps:
+      - name: Print the choice
+        run: echo "The choice of user is ${{ inputs.environment }}
