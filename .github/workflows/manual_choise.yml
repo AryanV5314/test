@@ -3,21 +3,18 @@ name: Choice manual workflow
 on:
   workflow_dispatch:
     inputs:
-      environment:
-        description: Deployment environment
+      target_environment:
+        description: Select environment
         required: true
-        type: choice
-        options:
-          - development
-          - staging
-          - production
+        type: environment
+
 
 jobs:
-  build:
-    name: Check Choice
+  deploy:
     runs-on: ubuntu-latest
 
+    environment: ${{ inputs.target_environment }}
 
     steps:
-      - name: Print the choice
-        run: echo "The choice of user is ${{ inputs.environment }}"
+      - name: Deploy
+        run: echo "Deploying to selected environment"
