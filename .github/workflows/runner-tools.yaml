@@ -1,0 +1,39 @@
+name: Runner Tools Inspection
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Git
+        run: git --version
+
+      - name: Node.js and npm
+        run: |
+          node --version
+          npm --version
+
+      - name: Python
+        run: python3 --version
+
+      - name: Java
+        run: java --version
+
+      - name: Docker
+        run: docker --version
+
+      - name: AWS CLI
+        run: aws --version
+
+      - name: Terraform
+        run: terraform --version
+
+      - name: Check executable paths
+        run: |
+          command -v git
+          command -v node
+          command -v python3
+          command -v docker
