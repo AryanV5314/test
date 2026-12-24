@@ -7,5 +7,8 @@ on:
 
 jobs:
   tag_job:
-    - name: Run workflow on Tag
-      run: echo " Workflow execute on Tag Specific work
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run workflow on Tag
+        run: echo " Workflow execute on Tag Specific work
