@@ -1,0 +1,19 @@
+name: run workflow manually in github
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Deployment version
+        required: true
+        type: string
+        default: v1.0.0
+
+jobs:
+  build:
+    name: run workflow
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: display work
+        run: echo " this is for manual workflow trigger"
